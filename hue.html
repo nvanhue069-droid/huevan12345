@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lái Xe Hộ 24/7 - Đặt tài xế nhanh chóng</title>
+  <meta
+    name="description"
+    content="Dịch vụ lái xe hộ chuyên nghiệp 24/7. Tính giá nhanh theo quãng đường, đặt tài xế an toàn và tiện lợi."
+  />
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0a58ca;
+      --secondary: #f4f8ff;
+      --accent: #ff8a00;
+      --text: #1f2a37;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --success: #0f9d58;
+      --border: #dbe4f0;
+      --shadow: 0 12px 30px rgba(13, 110, 253, 0.12);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #39a0ff);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid rgba(13, 110, 253, 0.2);
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto 42px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(13, 110, 253, 0.1);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(219, 228, 240, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--primary-dark);
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #53b2ff);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      color: var(--text);
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.08;
+      margin: 18px 0 18px;
+    }
+
+    .hero-content p {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 630px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card strong {
+      font-size: 28px;
+      display: block;
+      color: var(--primary-dark);
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 24px 50px rgba(13, 110, 253, 0.14);
+      padding: 24px;
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill {
+      background: rgba(15, 157, 88, 0.12);
+      color: var(--success);
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .driver-visual {
+      display: grid;
+      gap: 16px;
+    }
+
+    .road-map {
+      position: relative;
+      min-height: 280px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(57, 160, 255, 0.2), transparent 20%),
+        radial-gradient(circle at 80% 70%, rgba(255, 138, 0, 0.14), transparent 22%),
+        linear-gradient(135deg, #edf5ff 0%, #dcecff 100%);
+      overflow: hidden;
+      border: 1px solid #d9e6fb;
+    }
+
+    .road-path {
+      position: absolute;
+      inset: 0;
+    }
+
+    .road-path::before {
+      content: "";
+      position: absolute;
+      left: 18%;
+      top: 15%;
+      width: 60%;
+      height: 58%;
+      border: 5px dashed rgba(13, 110, 253, 0.35);
+      border-radius: 60px;
+      transform: rotate(8deg);
+    }
+
+    .map-pin,
+    .map-car {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .map-pin.start {
+      top: 26px;
+      left: 36px;
+      background: #e9f3ff;
+    }
+
+    .map-pin.end {
+      right: 34px;
+      bottom: 34px;
+      background: #fff1de;
+    }
+
+    .map-car {
+      left: 42%;
+      top: 40%;
+      background: linear-gradient(135deg, var(--primary), #4db1ff);
+      color: var(--white);
+    }
+
+    .mini-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--white);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Calculator */
+    .calculator-wrap {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .card p.lead {
+      margin-top: 0;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .input,
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #cfdcf0;
+      outline: none;
+      font-size: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #fcfdff;
+    }
+
+    .input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+    }
+
+    .helper-text {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .calculator-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .pricing-note {
+      padding: 16px;
+      background: #f6faff;
+      border: 1px dashed #bfd7ff;
+      border-radius: 16px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .result-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+    }
+
+    .result-list {
+      display: grid;
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #f8fbff;
+      border: 1px solid #e0ecfb;
+    }
+
+    .result-item span:first-child {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .result-item strong {
+      text-align: right;
+      font-size: 17px;
+    }
+
+    .price-box {
+      margin-top: 8px;
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), #39a0ff);
+      color: var(--white);
+    }
+
+    .price-box small {
+      display: block;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .price-box strong {
+      font-size: clamp(32px, 4vw, 42px);
+      line-height: 1.1;
+      display: block;
+    }
+
+    .booking-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Features */
+    .features-grid,
+    .pricing-grid,
+    .contact-grid,
+    .intro-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .intro-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+    }
+
+    .intro-visual {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-radius: 28px;
+      min-height: 380px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-visual .circle {
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(13, 110, 253, 0.12);
+    }
+
+    .intro-visual .circle.one {
+      width: 220px;
+      height: 220px;
+      top: -30px;
+      right: -40px;
+    }
+
+    .intro-visual .circle.two {
+      width: 160px;
+      height: 160px;
+      bottom: -30px;
+      left: -20px;
+      background: rgba(255, 138, 0, 0.14);
+    }
+
+    .phone-card {
+      position: absolute;
+      inset: 40px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 40px rgba(13, 110, 253, 0.14);
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-stack span {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      margin-left: -8px;
+      border: 2px solid #fff;
+      font-size: 16px;
+    }
+
+    .avatar-stack span:first-child {
+      margin-left: 0;
+      background: var(--primary);
+    }
+
+    .avatar-stack span:nth-child(2) {
+      background: #1a8fdd;
+    }
+
+    .avatar-stack span:nth-child(3) {
+      background: var(--accent);
+    }
+
+    .trip-card {
+      background: linear-gradient(135deg, var(--primary), #53b2ff);
+      border-radius: 22px;
+      color: var(--white);
+      padding: 20px;
+    }
+
+    .trip-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .trip-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .features-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .feature-card,
+    .pricing-card,
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(13, 110, 253, 0.15), rgba(83, 178, 255, 0.22));
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h4,
+    .pricing-card h4,
+    .contact-card h4 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .feature-card p,
+    .pricing-card p,
+    .contact-card p,
+    .intro-copy p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .intro-copy ul {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .intro-copy li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 157, 88, 0.12);
+      color: var(--success);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pricing-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pricing-card.highlight {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+      border: 2px solid rgba(13, 110, 253, 0.22);
+      transform: translateY(-6px);
+    }
+
+    .price-tag {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 12px 0 10px;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pricing-card li {
+      padding-left: 24px;
+      position: relative;
+      color: var(--muted);
+    }
+
+    .pricing-card li::before {
+      content: "•";
+      position: absolute;
+      left: 8px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contact-card a {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer {
+      background: #081b35;
+      color: rgba(255, 255, 255, 0.92);
+      padding: 30px 0;
+      margin-top: 24px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer small {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav a:hover {
+      color: #8ec5ff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 50;
+      max-width: 360px;
+      font-size: 14px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .calculator-wrap,
+      .intro-grid,
+      .features-grid,
+      .pricing-grid,
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero-grid,
+      .calculator-wrap,
+      .intro-grid,
+      .pricing-grid,
+      .contact-grid,
+      .features-grid,
+      .hero-stats,
+      .mini-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .hero-card,
+      .card,
+      .feature-card,
+      .pricing-card,
+      .contact-card {
+        padding: 22px;
+      }
+
+      .result-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .result-item strong {
+        text-align: left;
+      }
+
+      .phone-card {
+        inset: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="#home" class="logo">
+        <span class="logo-mark">🚗</span>
+        <span>Lái Xe Hộ 24/7</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#tinh-gia">Tính giá</a>
+        <a href="#uu-diem">Ưu điểm</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">⚡ Có tài xế nhanh trong 15 - 20 phút</span>
+        <h1>Dịch vụ lái xe hộ an toàn, nhanh chóng, chuyên nghiệp</h1>
+        <p>
+          Chúng tôi giúp bạn về nhà an toàn khi mệt, khi đã uống rượu bia hoặc khi cần một tài xế đáng tin cậy.
+          Đặt ngay tài xế chỉ với vài thao tác và nhận báo giá tạm tính tức thì.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#tinh-gia" class="btn btn-primary">Tính giá ngay</a>
+          <a href="#lien-he" class="btn btn-outline">Liên hệ tư vấn</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong>24/7</strong>
+            <span>Phục vụ mọi khung giờ</span>
+          </div>
+          <div class="stat-card">
+            <strong>10.000+</strong>
+            <span>Chuyến đi an toàn</span>
+          </div>
+          <div class="stat-card">
+            <strong>4.9/5</strong>
+            <span>Khách hàng đánh giá cao</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <h3 style="margin: 0; font-size: 24px;">Đồng hành trên mọi hành trình</h3>
+          <span class="hero-pill">Đang hoạt động</span>
+        </div>
+
+        <div class="driver-visual">
+          <div class="road-map">
+            <div class="road-path"></div>
+            <div class="map-pin start">📍</div>
+            <div class="map-car">🚘</div>
+            <div class="map-pin end">🏁</div>
+          </div>
+
+          <div class="mini-cards">
+            <div class="mini-card">
+              <h4>Tài xế được xác minh</h4>
+              <p>Đào tạo chuyên nghiệp, tác phong lịch sự, thông tin minh bạch.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Giá rõ ràng</h4>
+              <p>Tính phí minh bạch theo quãng đường, không phát sinh bất ngờ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="section" id="gioi-thieu">
+    <div class="container intro-grid">
+      <div class="intro-copy">
+        <span class="badge">🛡️ Giải pháp an toàn sau mỗi cuộc vui</span>
+        <h2 class="section-title" style="text-align: left; margin-top: 18px; margin-bottom: 16px;">
+          Dịch vụ lái xe hộ dành cho người bận rộn và cần sự an tâm
+        </h2>
+        <p>
+          Dù bạn cần người lái xe về nhà, đưa đón người thân hay hỗ trợ lái xe trong những chuyến đi ngắn,
+          đội ngũ tài xế của chúng tôi luôn sẵn sàng phục vụ. Mọi chuyến đi được tối ưu để nhanh, đúng hẹn và lịch sự.
+        </p>
+
+        <ul>
+          <li>
+            <span class="check">✓</span>
+            <span>Phù hợp cho khách hàng đã sử dụng đồ uống có cồn, mệt mỏi hoặc không tiện tự lái.</span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>Đặt nhanh qua website, hotline hoặc Zalo, hỗ trợ mọi khung giờ trong ngày.</span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>Phục vụ khu vực nội thành, liên quận và có thể mở rộng theo nhu cầu thực tế.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="intro-visual">
+        <div class="circle one"></div>
+        <div class="circle two"></div>
+        <div class="phone-card">
+          <div class="phone-top">
+            <div>
+              <strong style="font-size: 22px;">Ứng dụng nội bộ</strong>
+              <p style="margin: 4px 0 0; color: var(--muted);">Theo dõi tài xế theo thời gian thực</p>
+            </div>
+            <div class="avatar-stack">
+              <span>👨</span>
+              <span>🧑</span>
+              <span>👩</span>
+            </div>
+          </div>
+
+          <div class="trip-card">
+            <div class="trip-line">
+              <span>Điểm đón</span>
+              <strong>Quận 1</strong>
+            </div>
+            <div class="trip-line">
+              <span>Điểm đến</span>
+              <strong>Phú Nhuận</strong>
+            </div>
+            <div class="trip-line">
+              <span>Trạng thái</span>
+              <strong>Đang tìm tài xế</strong>
+            </div>
+          </div>
+
+          <div class="mini-cards">
+            <div class="mini-card">
+              <h4>Thời gian đón</h4>
+              <p>15 - 20 phút tùy khu vực</p>
+            </div>
+            <div class="mini-card">
+              <h4>Hỗ trợ 24/7</h4>
+              <p>Gọi ngay khi cần</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section class="section" id="tinh-gia">
+    <div class="container">
+      <h2 class="section-title">Tính giá chuyến đi nhanh chóng</h2>
+      <p class="section-subtitle">
+        Bạn có thể dùng dữ liệu giả lập để ước tính quãng đường và chi phí ngay trên website.
+        Khi tích hợp API bản đồ sau này, phần tính toán có thể nâng cấp dễ dàng.
+      </p>
+
+      <div class="calculator-wrap">
+        <div class="card">
+          <h3>Nhập thông tin chuyến đi</h3>
+          <p class="lead">Nhập điểm đón và điểm đến để nhận số km và giá tạm tính.</p>
+
+          <form id="tripForm">
+            <div class="form-group">
+              <label class="form-label" for="pickup">Điểm đón</label>
+              <input
+                class="input"
+                type="text"
+                id="pickup"
+                placeholder="Ví dụ: 12 Nguyễn Huệ, Quận 1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="destination">Điểm đến</label>
+              <input
+                class="input"
+                type="text"
+                id="destination"
+                placeholder="Ví dụ: 45 Phan Xích Long, Phú Nhuận"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="distancePreset">Khoảng cách mẫu</label>
+              <select id="distancePreset">
+                <option value="">Tự động giả lập từ nội dung địa chỉ</option>
+                <option value="2.0">2 km</option>
+                <option value="3.5">3.5 km</option>
+                <option value="5.2">5.2 km</option>
+                <option value="8.0">8 km</option>
+                <option value="12.5">12.5 km</option>
+                <option value="18.0">18 km</option>
+              </select>
+              <div class="helper-text">
+                Chế độ này dùng để demo trên GitHub Pages khi chưa kết nối API bản đồ.
+              </div>
+            </div>
+
+            <div class="calculator-actions">
+              <button type="submit" class="btn btn-primary">Tính khoảng cách & giá</button>
+              <button type="button" id="resetBtn" class="btn btn-outline">Nhập lại</button>
+            </div>
+          </form>
+
+          <div class="pricing-note">
+            <strong>Quy tắc tính giá mẫu:</strong><br />
+            2 km đầu tiên: 20.000đ. Từ km thứ 3 trở đi: 8.000đ/km.<br />
+            Công thức này có thể thay đổi tùy khu vực, thời gian hoặc chính sách thực tế.
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <h3>Kết quả tạm tính</h3>
+          <p class="lead">Thông tin chuyến đi sẽ hiển thị bên dưới sau khi bạn bấm tính giá.</p>
+
+          <div class="result-list">
+            <div class="result-item">
+              <span>Điểm đón</span>
+              <strong id="resultPickup">Chưa có dữ liệu</strong>
+            </div>
+            <div class="result-item">
+              <span>Điểm đến</span>
+              <strong id="resultDestination">Chưa có dữ liệu</strong>
+            </div>
+            <div class="result-item">
+              <span>Số km</span>
+              <strong id="resultDistance">0 km</strong>
+            </div>
+            <div class="result-item">
+              <span>Loại tính toán</span>
+              <strong id="resultMethod">Mô phỏng demo</strong>
+            </div>
+          </div>
+
+          <div class="price-box">
+            <small>Giá tạm tính</small>
+            <strong id="resultPrice">20.000đ</strong>
+          </div>
+
+          <p class="booking-note">
+            Đây là báo giá minh họa. Giá thực tế có thể thay đổi tùy thời điểm, khu vực và điều kiện phục vụ.
+          </p>
+
+          <button class="btn btn-primary" id="bookNowBtn" style="width: 100%; margin-top: 20px;">
+            Đặt tài xế ngay
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="uu-diem">
+    <div class="container">
+      <h2 class="section-title">Ưu điểm nổi bật của dịch vụ</h2>
+      <p class="section-subtitle">
+        Chúng tôi tập trung vào sự an toàn, tốc độ phản hồi và trải nghiệm khách hàng chuyên nghiệp.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon-box">🛡️</div>
+          <h4>An toàn là ưu tiên số 1</h4>
+          <p>Giúp bạn và xe của bạn về đến nơi an toàn, hạn chế rủi ro khi tự lái trong tình trạng không phù hợp.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-box">⚡</div>
+          <h4>Phản hồi nhanh</h4>
+          <p>Hệ thống nhận yêu cầu tức thì, điều phối tài xế gần khu vực để rút ngắn thời gian chờ.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-box">💳</div>
+          <h4>Chi phí minh bạch</h4>
+          <p>Báo giá tạm tính trước chuyến đi, công thức rõ ràng, dễ theo dõi và dễ nâng cấp khi cần.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-box">📞</div>
+          <h4>Hỗ trợ tận tình</h4>
+          <p>Đội ngũ chăm sóc khách hàng luôn sẵn sàng hỗ trợ đặt xe, tư vấn dịch vụ và tiếp nhận phản hồi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="bang-gia">
+    <div class="container">
+      <h2 class="section-title">Bảng giá tham khảo</h2>
+      <p class="section-subtitle">
+        Mô hình giá đơn giản, phù hợp để triển khai bản demo và dễ chỉnh sửa theo nhu cầu kinh doanh thực tế.
+      </p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="icon-box">🚘</div>
+          <h4>Gói cơ bản</h4>
+          <div class="price-tag">20.000đ</div>
+          <p>Áp dụng cho 2 km đầu tiên của chuyến đi.</p>
+          <ul>
+            <li>Phù hợp quãng đường ngắn</li>
+            <li>Tính giá nhanh, dễ hiểu</li>
+            <li>Thích hợp demo landing page</li>
+          </ul>
+        </div>
+
+        <div class="pricing-card highlight">
+          <div class="icon-box">📍</div>
+          <h4>Phụ thu theo km</h4>
+          <div class="price-tag">8.000đ/km</div>
+          <p>Tính từ km thứ 3 trở đi để tối ưu chi phí theo quãng đường thực tế.</p>
+          <ul>
+            <li>Minh bạch và dễ cấu hình</li>
+            <li>Tự động tính trong JavaScript</li>
+            <li>Dễ tích hợp với API bản đồ sau này</li>
+          </ul>
+        </div>
+
+        <div class="pricing-card">
+          <div class="icon-box">🌙</div>
+          <h4>Ghi chú mở rộng</h4>
+          <div class="price-tag">Tùy chọn</div>
+          <p>Có thể bổ sung phụ phí đêm khuya, lễ tết, chờ đợi hoặc vùng xa khi triển khai thực tế.</p>
+          <ul>
+            <li>Thêm logic theo thời gian</li>
+            <li>Hỗ trợ nhiều loại xe</li>
+            <li>Tùy biến theo khu vực phục vụ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="lien-he">
+    <div class="container">
+      <h2 class="section-title">Liên hệ đặt tài xế</h2>
+      <p class="section-subtitle">
+        Sẵn sàng hỗ trợ khách hàng cá nhân, doanh nghiệp, nhà hàng, quán bar, sự kiện và các nhu cầu đưa đón riêng.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="icon-box">📞</div>
+          <h4>Hotline</h4>
+          <p>Gọi ngay để được điều phối tài xế nhanh chóng.</p>
+          <p style="margin-top: 12px;"><a href="tel:0909123456">0909 123 456</a></p>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon-box">💬</div>
+          <h4>Zalo / Chat</h4>
+          <p>Nhắn tin để nhận báo giá, xác nhận khu vực và thời gian đón.</p>
+          <p style="margin-top: 12px;"><a href="#">zalo.me/laixehox24</a></p>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon-box">✉️</div>
+          <h4>Email</h4>
+          <p>Phù hợp cho hợp tác doanh nghiệp hoặc hỗ trợ chi tiết.</p>
+          <p style="margin-top: 12px;"><a href="mailto:hello@laixehox24.vn">hello@laixehox24.vn</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div>
+        <div class="logo" style="color: #ffffff; margin-bottom: 8px;">
+          <span class="logo-mark">🚗</span>
+          <span>Lái Xe Hộ 24/7</span>
+        </div>
+        <small>© 2026 Lái Xe Hộ 24/7. Thiết kế demo sẵn sàng triển khai lên GitHub Pages.</small>
+      </div>
+
+      <div class="footer-nav">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#tinh-gia">Tính giá</a>
+        <a href="#uu-diem">Ưu điểm</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#lien-he">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /*
+      =======================================================
+      Demo Landing Page - Lái Xe Hộ 24/7
+      -------------------------------------------------------
+      Ghi chú kỹ thuật:
+      - Chưa dùng API bản đồ thật.
+      - Nếu người dùng chọn "Khoảng cách mẫu", hệ thống dùng luôn số km đó.
+      - Nếu không chọn, hệ thống sẽ tạo khoảng cách demo dựa trên nội dung 2 địa chỉ.
+      - Công thức giá:
+          + 2 km đầu tiên: 20.000đ
+          + Từ km thứ 3 trở đi: 8.000đ/km
+      =======================================================
+    */
+
+    const tripForm = document.getElementById('tripForm');
+    const pickupInput = document.getElementById('pickup');
+    const destinationInput = document.getElementById('destination');
+    const distancePreset = document.getElementById('distancePreset');
+    const resetBtn = document.getElementById('resetBtn');
+    const bookNowBtn = document.getElementById('bookNowBtn');
+
+    const resultPickup = document.getElementById('resultPickup');
+    const resultDestination = document.getElementById('resultDestination');
+    const resultDistance = document.getElementById('resultDistance');
+    const resultMethod = document.getElementById('resultMethod');
+    const resultPrice = document.getElementById('resultPrice');
+    const toast = document.getElementById('toast');
+
+    /**
+     * Hiển thị thông báo ngắn ở góc màn hình.
+     * @param {string} message Nội dung thông báo.
+     */
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    /**
+     * Chuyển số thành định dạng tiền Việt Nam.
+     * @param {number} value Giá trị tiền.
+     * @returns {string}
+     */
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('vi-VN').format(Math.round(value)) + 'đ';
+    }
+
+    /**
+     * Hàm mô phỏng khoảng cách khi chưa có API bản đồ.
+     * Cách làm:
+     * - Ghép chuỗi điểm đón + điểm đến
+     * - Biến đổi từng ký tự thành một tổng số
+     * - Quy đổi tổng đó thành khoảng cách từ 1.5 km đến khoảng 25 km
+     * Nhờ vậy cùng một input sẽ luôn ra cùng một khoảng cách mẫu.
+     *
+     * @param {string} pickup Điểm đón
+     * @param {string} destination Điểm đến
+     * @returns {number} Khoảng cách giả lập (km)
+     */
+    function simulateDistance(pickup, destination) {
+      const combined = `${pickup.trim().toLowerCase()}|${destination.trim().toLowerCase()}`;
+      let total = 0;
+
+      for (let i = 0; i < combined.length; i++) {
+        total += combined.charCodeAt(i) * (i + 1);
+      }
+
+      // Tạo khoảng cách trong khoảng 1.5km đến 25km
+      const distance = 1.5 + (total % 235) / 10;
+      return Number(distance.toFixed(1));
+    }
+
+    /**
+     * Tính giá chuyến đi theo quy tắc mẫu.
+     * - <= 2 km: 20.000đ
+     * - > 2 km: 20.000đ + phần vượt x 8.000đ/km
+     *
+     * @param {number} km Khoảng cách chuyến đi.
+     * @returns {number} Giá tiền.
+     */
+    function calculateFare(km) {
+      const baseFare = 20000;
+      const extraRate = 8000;
+
+      if (km <= 2) {
+        return baseFare;
+      }
+
+      const extraKm = km - 2;
+      return baseFare + extraKm * extraRate;
+    }
+
+    /**
+     * Cập nhật thông tin kết quả trên giao diện.
+     * @param {Object} tripData Dữ liệu chuyến đi.
+     */
+    function renderResult(tripData) {
+      resultPickup.textContent = tripData.pickup;
+      resultDestination.textContent = tripData.destination;
+      resultDistance.textContent = `${tripData.distance.toFixed(1)} km`;
+      resultMethod.textContent = tripData.method;
+      resultPrice.textContent = formatCurrency(tripData.price);
+    }
+
+    tripForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const pickup = pickupInput.value.trim();
+      const destination = destinationInput.value.trim();
+
+      if (!pickup || !destination) {
+        showToast('Vui lòng nhập đầy đủ điểm đón và điểm đến.');
+        return;
+      }
+
+      let distance = 0;
+      let method = 'Mô phỏng theo địa chỉ nhập';
+
+      if (distancePreset.value) {
+        distance = parseFloat(distancePreset.value);
+        method = 'Khoảng cách mẫu do người dùng chọn';
+      } else {
+        distance = simulateDistance(pickup, destination);
+      }
+
+      const price = calculateFare(distance);
+
+      renderResult({
+        pickup,
+        destination,
+        distance,
+        price,
+        method,
+      });
+
+      showToast('Đã tính xong quãng đường và giá tạm tính.');
+    });
+
+    resetBtn.addEventListener('click', function () {
+      tripForm.reset();
+
+      renderResult({
+        pickup: 'Chưa có dữ liệu',
+        destination: 'Chưa có dữ liệu',
+        distance: 0,
+        price: 20000,
+        method: 'Mô phỏng demo',
+      });
+
+      showToast('Đã làm mới biểu mẫu.');
+    });
+
+    bookNowBtn.addEventListener('click', function () {
+      const pickup = resultPickup.textContent;
+      const destination = resultDestination.textContent;
+
+      if (pickup === 'Chưa có dữ liệu' || destination === 'Chưa có dữ liệu') {
+        showToast('Hãy tính giá chuyến đi trước khi đặt tài xế.');
+        return;
+      }
+
+      showToast('Yêu cầu đặt tài xế đã được ghi nhận. Bạn có thể kết nối nút này với form hoặc API thật sau này.');
+    });
+  </script>
+</body>
+</html>
